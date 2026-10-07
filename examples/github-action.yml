@@ -1,0 +1,17 @@
+# Copy to .github/workflows/vault-lint.yml in the repo that holds your notes.
+name: vault-lint
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 9 * * 1" # weekly: catches notes that went stale without a commit
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      # `github` format turns findings into inline annotations on the PR.
+      - run: uvx vault-lint --format github --fail-on error .

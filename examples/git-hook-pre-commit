@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Plain git hook (no pre-commit framework). Install:
+#   cp examples/git-hook-pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+# or point core.hooksPath at a tracked directory. Bypass in an emergency: git commit --no-verify
+#
+# Blocks the commit on errors; warnings are printed by --brief only as a count.
+set -u
+
+if command -v vault-lint >/dev/null 2>&1; then
+  lint=(vault-lint)
+elif command -v uvx >/dev/null 2>&1; then
+  lint=(uvx vault-lint)
+else
+  echo "vault-lint: neither 'vault-lint' nor 'uvx' found, skipping" >&2
+  exit 0
+fi
+
+"${lint[@]}" --brief "$(git rev-parse --show-toplevel)" >&2

@@ -184,6 +184,11 @@ def test_config_loading(tmp_path):
     assert cfg.severity("stale-review") == "error"
 
 
+def test_example_config_equals_defaults():
+    example = load(Path(__file__).parent.parent / "examples" / "vault-lint.toml")
+    assert example == Config()
+
+
 @pytest.mark.parametrize(
     "content",
     ["bogus = 1", "stale_days = 'x'", '[rules]\nnope = "error"', '[rules]\nstale-review = "fatal"', "= broken"],

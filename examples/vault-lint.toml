@@ -1,0 +1,39 @@
+# Every key is optional; the values below are the defaults.
+
+# Which Markdown files are "notes" and which are "indexes" (globs over `/` paths,
+# relative to the vault root; `**` crosses directories).
+note_globs  = ["**/memory/**/*.md"]
+index_globs = ["**/MEMORY.md", "**/INDEX-*.md"]
+
+# Directory names skipped while scanning.
+exclude = [".git", ".obsidian", "__pycache__", "node_modules", ".venv"]
+
+# Allowed values for `metadata.type` and `metadata.status`.
+types    = ["user", "feedback", "project", "reference"]
+statuses = ["open", "closed", "superseded", "accepted", "proposed", "rejected"]
+open_status   = "open"     # statuses that mean "still pending"
+closed_status = "closed"
+
+# An open note whose `metadata.reviewed` is older than this many days is stale.
+stale_days = 14
+
+# Notes whose file name starts with one of these must carry a `status`.
+pending_prefixes = ["retomar-"]
+
+# Markers in an index line (before the first "—") that must agree with `status`.
+pending_marker = "⏳"
+done_marker    = "✅"
+
+# Accept `type`/`status`/`reviewed` at the root of the frontmatter, not only
+# nested under `metadata:`.
+flat_metadata = false
+
+# Claude Code loads only the first 200 lines / 25 KB of a MEMORY.md; stay under.
+[index_budget]
+max_bytes = 20480
+max_lines = 180
+
+# "error" | "warning" | "off"
+[rules]
+stale-review = "warning"
+broken-wikilink = "warning"
