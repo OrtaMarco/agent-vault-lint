@@ -38,7 +38,14 @@ pipx run vault-lint path/to/vault   # or pipx
 pip install vault-lint              # or into an environment
 ```
 
-> Not published yet. Until then: `uvx --from git+https://github.com/OrtaMarco/agent-vault-lint vault-lint .`
+The PyPI package and the command are both `vault-lint`; the repository is `agent-vault-lint`.
+To run it from source instead:
+
+```bash
+uvx --from . vault-lint path/to/vault   # from a local clone, no install
+pip install .                           # from a local clone, into an environment
+uvx --from git+https://github.com/OrtaMarco/agent-vault-lint vault-lint path/to/vault   # no clone
+```
 
 ```text
 $ vault-lint tests/fixtures/broken
@@ -133,7 +140,7 @@ With [pre-commit](https://pre-commit.com):
 ```yaml
 repos:
   - repo: https://github.com/OrtaMarco/agent-vault-lint
-    rev: v0.1.0        # TODO: tag does not exist until the first release
+    rev: v0.1.0
     hooks:
       - id: vault-lint
 ```

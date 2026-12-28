@@ -1,0 +1,54 @@
+name: publish
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v5
+      - run: uv run --frozen --python 3.13 pytest -q
+
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: test
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: false
+      - name: Verify tag and build the PyPI distributions
+        run: |
+          VERSION=$(sed -n 's/^__version__ = "\(.*\)"/\1/p' src/vault_lint/__init__.py)
+          test "$GITHUB_REF_NAME" = "v$VERSION"
+          # Keep build backends outside the runner's OIDC environment.
+          mkdir dist
+          git archive HEAD | docker run --rm -i --cap-drop ALL --security-opt no-new-privileges \
+            --user "$(id -u):$(id -g)" -e HOME=/tmp -w /tmp \
+            -v "$PWD/dist:/out" \
+            python@sha256:e7eb637a371cde6969075753238611dfda78dc9eeea4b5790708ebf4f1addee7 \
+            sh -ec '
+              mkdir project && cd project
+              tar -xf -
+              python -m pip install --user --disable-pip-version-check uv==0.11.20
+              /tmp/.local/bin/uv build --no-sources --out-dir /out
+            '
+          test -f "dist/vault_lint-$VERSION-py3-none-any.whl"
+          test -f "dist/vault_lint-$VERSION.tar.gz"
+          test -z "$(find dist ! -type f ! -type d -print)"
+      - run: uv publish --trusted-publishing always dist/vault_lint-*.whl dist/vault_lint-*.tar.gz

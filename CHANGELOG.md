@@ -6,7 +6,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/); versions follow
 
 ## [0.1.0]
 
-First version (not yet published).
+First version.
 
 ### Added
 - 16 rules: frontmatter (`name`, `description`, `metadata.type/status/reviewed`),

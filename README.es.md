@@ -16,15 +16,22 @@ de ese archivo: lo que pasa del límite se pierde **en silencio**. Mientras tant
 se desordenan: nadie las indexa, los pendientes se pudren, los enlaces apuntan a archivos
 renombrados.
 
-## Uso
+## Instalación y uso
 
 ```bash
 uvx vault-lint ruta/al/vault        # sin instalar (uv)
-pipx run vault-lint ruta/al/vault
-pip install vault-lint
+pipx run vault-lint ruta/al/vault   # o con pipx
+pip install vault-lint              # o en un entorno
 ```
 
-> Aún no publicado. Mientras tanto: `uvx --from git+https://github.com/OrtaMarco/agent-vault-lint vault-lint .`
+El paquete de PyPI y el comando se llaman `vault-lint`; el repositorio, `agent-vault-lint`.
+Para ejecutarlo desde el código fuente:
+
+```bash
+uvx --from . vault-lint ruta/al/vault   # desde un clon local, sin instalar
+pip install .                           # desde un clon local, en un entorno
+uvx --from git+https://github.com/OrtaMarco/agent-vault-lint vault-lint ruta/al/vault   # sin clonar
+```
 
 Código de salida: `0` limpio, `1` hallazgos con severidad ≥ `--fail-on` (por defecto
 `error`), `2` error de uso o de configuración. Formatos: `--format human|json|github`.
